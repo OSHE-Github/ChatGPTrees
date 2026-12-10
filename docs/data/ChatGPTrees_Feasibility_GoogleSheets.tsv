@@ -1,0 +1,14 @@
+Category	Test / recommendation	Measured voltage (mV)	Resistance (ohms)	Calculated current (nA)	Estimated power (nW)	Evidence / limitation
+Voltage	Nov 3 Yucca open circuit, initial	64.2				Multimeter; no electrical load, so no harvested power demonstrated
+Loaded output	Nov 3 Yucca, 1 MΩ, initial	31.4	1000000	31.4	0.98596	Multimeter across resistor; calculations I=V/R and P=V²/R
+Loaded output	Nov 3 Yucca, 1 MΩ, after 1 minute	17.6	1000000	17.6	0.30976	Load voltage and power declined
+Loaded output	Nov 3 Yucca, 1 MΩ, after 5 minutes	5.9	1000000	5.9	0.03481	Power 96.5% below initial value
+Loaded output	Nov 3 Yucca, 100 kΩ, initial	1.1	100000	11	0.0121	Test followed 1 MΩ; recovery was not controlled
+Loaded output	Nov 3 Yucca, 100 kΩ, after 5 minutes	0.3	100000	3	0.0009	Very low loaded output
+Long-duration voltage	Oct 28–29 Yucca, 24-hour time-weighted mean	136.91				Arduino ADC, 4620 readings; voltage only, not loaded power
+Long-duration voltage	Oct 28–29 Spruce 1, 24-hour time-weighted mean	-211.10				Signed for wiring polarity; shared ground, uncalibrated ADC
+Long-duration voltage	Oct 28–29 Spruce 2, 24-hour time-weighted mean	-275.31				Signed for wiring polarity; shared ground, uncalibrated ADC
+Solar reference	ANYSOLAR KXOB061K08F-TR rated peak				105800000	Manufacturer rating 105.8 mW under standard test conditions; NOT a field measurement
+Limitations	Tree electrode data					Electrode polarization/mixed metals; shared ground; small ADC signal; no 24 h loaded-energy test; biological origin not isolated
+Semester 2 recommendation	Solar panel → charger → rechargeable battery → regulator → microcontroller and sensors					Verify actual electronic load budget, solar yield, battery capacity and converter efficiency before final selection
+Feasibility finding	Tree electrodes are not a demonstrated primary power supply					Sustained loaded power was not demonstrated; retain as research channel, use solar + storage as planned primary supply
