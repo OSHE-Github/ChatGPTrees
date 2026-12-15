@@ -166,6 +166,37 @@ If the WAV exists but playback is silent, use the default ALSA device, check the
 
 For a data-grounded answer, give the model the [feasibility table](docs/data/ChatGPTrees_Feasibility_GoogleSheets.tsv) and ask, **"What was TREE_01's voltage after five minutes across 1 MΩ? Give the value, unit and test condition."** Compare the answer to the source row, then pass the checked text to Piper. This is a manual reproduction path. The final inference model, host, and automated handoff used in the team's demo still need a published configuration. The electrical master CSV has empty soil and light columns, and no file in the project records pairs voltage with environmental channels from the same run: the moisture and AHT20 demo logs to `trees_log.txt` and the LTR390 demo writes its own CSV, each from separate bench sessions. Those files can answer sensor-function questions (whether a probe reads plausibly, how light varies over an afternoon) but not moisture–voltage correlation questions; those require a run that logs voltage and at least two environmental channels against one clock and tree ID (see Future work).
 
+### 7. Ollama setup
+
+1. **Connect to the UNO Q over SSH.** Confirm the board is on the same network as your computer and that clock synchronization has completed (as in Step 6), then open an SSH session:
+
+   ```bash
+   ssh <username>@<uno-q-ip-or-hostname>
+   ```
+
+2. **Install Ollama.** From the UNO Q shell, run the Linux install script:
+
+   ```bash
+   curl -fsSL https://ollama.com/install.sh | sh
+   ```
+
+3. **Download and run Granite 4.2 (3B).** The first run pulls the model weights onto the board and opens an interactive prompt:
+
+   ```bash
+   ollama run granite4.2:3b
+   ```
+
+4. **Run a test prompt to verify.** Since the Arduino Uno Q has 4GB of ram, this may take a while:
+
+   ```text
+   Hello! Can you tell me you're working properly?
+   ```
+5. **Exit the chat.** Use the Ollama command to quit a chat:
+
+   ```bash
+   /bye
+   ```
+
 ## Characterization data
 
 ![Signed trunk-to-soil voltage for the yucca and two spruces across 24 hours](docs/images/24h-voltage.png)
