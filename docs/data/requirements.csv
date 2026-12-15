@@ -1,0 +1,17 @@
+ID,Weight,Subsystem,Team,Description,Acceptance criterion
+1,8,Sensor,"Andres, Robert",Measure tree derived electrical potentail,"Record Electric potential with at least 1 mV resolution at least once per minute for a continuous 24-our test, with timestamped and raw data retained"
+2,8,Sensor,"Andres, Robert","Characterize avalable voltage, current, and power","Test at least 5 electrical loads and calculate V, I, and P for each load. Repeat the load teast at least 3 seperate times to identify the highest measured power"
+3,6,Sensor ,"Andres, Robert",Validate the tree measurements,Uses a electrode configuration to gather readings on plant singals
+4,8,Sensor ,"Andres, Robert",Harvest and store tree derived electrical energy,"Using the tree as the only energy input, demonstrate net charging of an energy storage element for at least 30 mins"
+5,8,Sensor/Data,Team,Collect supporting tree/enviernment data,"Record at least 2 supporting mesurments such as temp, humidity, soil moistire, or light alongside electrical measurements"
+6,4,Sensor/Data,"Noki, Aidan, Sebastian",Create one combined datasheet,Combine electrical and supporting sensor measurements into one timestamped data file that can be opened and analyzed on a computer.
+7,4,Data processing,"Noki, Aidan, Andres ",Identify individual test trees,Each dataset shall include a Tree ID and enough test metadata to identify electrode placement and test configuration.
+8,4,Storage,"Noki, Aidan, Sebastian",Store experimental data,Store and successfully retrieve data from at least one continuous 2-hour test.
+9,6,Hardware,"Noki, Aidan, Sebastian",Build a prototype tree measurement assembly,Construct a prototype that can be attached to and removed from a test tree without permanent structural installation.
+10,4,LLM/Data,"Sebastian, Robert",Feed collected data into an LLM,Successfully provide a collected tree dataset to an LLM and generate a response based on the supplied measurements.
+11,6,UI,"Sebastian, Robert",Ask questions about collected tree data,Demonstrate at least 3 predefined user questions about the dataset and receive responses referencing actual recorded values.
+12,4,Audio/UI,"Sebastian, Andres, Robert",Generate a simple “tree voice” output,Convert at least one LLM-generated tree response into audible speech using a computer or external speaker.
+13,4,Analysis,"Andres, Noki",Compare electrical behavior between tests,Produce at least one graph comparing tree electrical potential against time or against one environmental measurement.
+14,6,Documentation,"Sebastian, Andres ",Establish feasibility for Semester 2,"Document measured voltage, current, estimated available power, major limitations, and recommended power architecture for the next semester."
+15,Idle Goal,Power ,"Sebastian, Aidan",Make the LLM as localized as possible,The LLM is able to run on an indendent server 
+Quality,20,Standards,Team,Ensure quality standards,Shane gives us a thumbs up for our awesome work :D

@@ -1,0 +1,14 @@
+profiles:
+  default:
+    fqbn: 
+    platforms:
+      - platform: arduino:zephyr
+    libraries:
+      - Adafruit AHTX0 (2.0.6)
+      - Adafruit BusIO (1.17.4)
+      - dependency: Adafruit GFX Library (1.13.0)
+      - dependency: Adafruit SH110X (2.1.15)
+      - Adafruit Unified Sensor (1.1.15)
+      - Adafruit LTR390 Library (1.1.2)
+
+default_profile: default

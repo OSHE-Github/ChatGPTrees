@@ -1,0 +1,4 @@
+# Dependency versions used for Fall 2026 were not recorded.
+# Install in a virtual environment where practical.
+pyserial
+scipy
