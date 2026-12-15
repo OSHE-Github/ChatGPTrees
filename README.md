@@ -154,7 +154,7 @@ voice=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/m
 wget "$voice.onnx" "$voice.onnx.json"
 ```
 
-Test playback with a sentence you can check against the characterization tables below. (This example is a playback and data-reading exercise written for this guide, not a transcript of the team’s original checkoff demo; the demo’s recorded configuration is listed in the team questions accompanying this revision.)
+Test playback with a sentence you can check against the characterization tables below. (This example is a playback and data-reading exercise written for this guide)
 
 ```bash
 echo "After five minutes, the yucca measured five point nine millivolts across one megohm." |
@@ -162,7 +162,7 @@ echo "After five minutes, the yucca measured five point nine millivolts across o
 aplay /tmp/tree.wav
 ```
 
-If the WAV exists but playback is silent, use the default ALSA device, check the combined jack, and inspect playback switches and levels with `alsamixer`. The team's mixer settings reset after reboot. The [original playback script](docs/speak.sh) restores the team's card-0 mixer settings on each run. On the same carrier configuration, use `bash docs/speak.sh "Hello from Tree One"` from the repository root after installing Piper and the voice model.
+If the WAV exists but playback is silent, use the default ALSA device, check the combined jack, and inspect playback switches and levels with `alsamixer`. The team's mixer settings reset after reboot. The [original playback script](docs/speak.sh) restores the team's card-0 mixer settings on each run. On the same carrier configuration, use `bash docs/speak.sh "Hello from Tree One"` from the repository root after installing Piper and the voice model. For another sample read out. 
 
 For a data-grounded answer, give the model the [feasibility table](docs/data/ChatGPTrees_Feasibility_GoogleSheets.tsv) and ask, **"What was TREE_01's voltage after five minutes across 1 MΩ? Give the value, unit and test condition."** Compare the answer to the source row, then pass the checked text to Piper. This is a manual reproduction path. The final inference model, host, and automated handoff used in the team's demo still need a published configuration. The electrical master CSV has empty soil and light columns, and no file in the project records pairs voltage with environmental channels from the same run: the moisture and AHT20 demo logs to `trees_log.txt` and the LTR390 demo writes its own CSV, each from separate bench sessions. Those files can answer sensor-function questions (whether a probe reads plausibly, how light varies over an afternoon) but not moisture–voltage correlation questions; those require a run that logs voltage and at least two environmental channels against one clock and tree ID (see Future work).
 
